@@ -1,18 +1,25 @@
 import React from 'react';
-import { NAV_ITEMS, PLAY_STORE_URL } from '../data/content';
+import { NAV_ITEMS } from '../data/content';
 
 export function Footer({ onSelectTab }) {
   return (
-    <footer className="border-t border-line bg-paper text-ink">
-      <div className="mx-auto flex w-[min(72rem,calc(100%-2rem))] flex-wrap gap-x-5 gap-y-3 py-8 text-[15px] text-muted">
-        {NAV_ITEMS.map((item) => (
-          <button key={item.id} type="button" className="border-0 bg-transparent p-0 text-[15px] text-muted" onClick={() => onSelectTab(item.id)}>
-            {item.label}
-          </button>
-        ))}
-        <a href="/copiloto-financeiro-vitrine/privacidade.html">Privacidade</a>
-        <a href="/copiloto-financeiro-vitrine/termos.html">Termos</a>
-        <a href="/copiloto-financeiro-vitrine/excluir-conta.html">Excluir conta</a>
+    <footer className="footer">
+      <div className="container footer-inner">
+        <nav className="footer-links" aria-label="Navegação secundária">
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="footer-link-btn"
+              onClick={() => onSelectTab(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+          <a href="privacidade.html" className="footer-link-btn">Privacidade</a>
+          <a href="termos.html" className="footer-link-btn">Termos</a>
+          <a href="excluir-conta.html" className="footer-link-btn">Excluir conta</a>
+        </nav>
       </div>
     </footer>
   );
