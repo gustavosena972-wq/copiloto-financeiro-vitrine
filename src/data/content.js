@@ -39,9 +39,9 @@ export const PLANS = [
   {
     id: 'pro',
     name: 'Pro',
-    price: 'R$ 20,00',
+    price: 'R$ 23,90',
     period: '/ 30 dias',
-    dailyHint: 'Cerca de R$ 0,67 por dia',
+    dailyHint: 'Cerca de R$ 0,80 por dia',
     audience: 'Ideal para controle individual ou a dois com o essencial sempre organizado.',
     featured: false,
     badge: null,
@@ -56,9 +56,9 @@ export const PLANS = [
   {
     id: 'max',
     name: 'Max',
-    price: 'R$ 28,00',
+    price: 'R$ 35,90',
     period: '/ 30 dias',
-    dailyHint: 'Cerca de R$ 0,93 por dia',
+    dailyHint: 'Cerca de R$ 1,20 por dia',
     audience: 'O equilíbrio ideal para famílias que precisam compartilhar o orçamento e consultar mais a IA.',
     featured: true,
     badge: 'Mais escolhido para famílias',
@@ -73,9 +73,9 @@ export const PLANS = [
   {
     id: 'ultra',
     name: 'Ultra',
-    price: 'R$ 40,00',
+    price: 'R$ 59,90',
     period: '/ 30 dias',
-    dailyHint: 'Cerca de R$ 1,33 por dia',
+    dailyHint: 'Cerca de R$ 2,00 por dia',
     audience: 'Para quem busca visão profunda de longo prazo, projeções e uso intenso da IA.',
     featured: false,
     badge: null,
@@ -116,7 +116,7 @@ export const FAQS = [
   {
     question: 'Como funciona o pagamento e o acesso aos planos?',
     answer:
-      'Você escolhe entre os planos Pro (R$ 20,00), Max (R$ 28,00) ou Ultra (R$ 40,00) dentro do próprio aplicativo Android, com pagamento processado pela Google Play para liberar 30 dias corridos de uso.',
+      'Você escolhe entre os planos Pro (R$ 23,90), Max (R$ 35,90) ou Ultra (R$ 59,90) dentro do próprio aplicativo Android, com pagamento processado pela Google Play para liberar 30 dias corridos de uso.',
   },
   {
     question: 'O plano renova sozinho depois de 30 dias?',
