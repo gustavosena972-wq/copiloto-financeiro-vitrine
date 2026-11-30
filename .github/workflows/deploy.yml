@@ -33,10 +33,10 @@ jobs:
       - name: Build React
         run: npm run build
 
-      - name: Preserve static pages
+      - name: Preserve legal and public assets
         run: |
-          cp -f planos.html recursos.html seguranca.html sobre.html perguntas-frequentes.html privacidade.html termos.html excluir-conta.html app.html app-por-dentro.html robots.txt lms.txt sitemap.xml favicon.svg og-image.svg dist/ 2>/dev/null || true
-          cp -f legal.css dist/ 2>/dev/null || true
+          cp -f privacidade.html termos.html excluir-conta.html robots.txt llms.txt lms.txt favicon.svg og-image.svg dist/
+          cp -f legal.css dist/
 
       - name: Generate sitemap from published HTML pages
         run: |
