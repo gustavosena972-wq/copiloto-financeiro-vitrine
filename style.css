@@ -1,14 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,620&family=Outfit:wght@400;500;600&display=swap');
 
 :root{
-  --bg:#071422;
-  --bg-2:#0c1c30;
-  --surface:#12263d;
-  --ink:#f6f1e7;
-  --muted:#c9d0d8;
-  --line:rgba(246,241,231,.16);
-  --gold:#e4c27a;
-  --gold-ink:#1a1408;
+  --bg:#f4efe6;
+  --bg-2:#ffffff;
+  --surface:#ffffff;
+  --ink:#111111;
+  --muted:#4d4d4d;
+  --line:#e6e0d6;
+  --gold:#0c4a6e;
+  --gold-ink:#ffffff;
   --max:1180px;
   --sans:"Outfit",system-ui,sans-serif;
   --serif:"Fraunces",Georgia,serif;
@@ -83,13 +83,13 @@ button,.btn{cursor:pointer}
   font-size:16px;
   font-weight:600;
 }
-.btn:hover{background:#f0d7a4}
+ .btn:hover{background:#083a56}
 .btn.secondary{
   background:transparent;
   color:var(--ink);
   border-color:var(--line);
 }
-.btn.secondary:hover{border-color:var(--gold);color:var(--gold);background:transparent}
+ .btn.secondary:hover{border-color:var(--gold);color:var(--gold);background:#ffffff}
 
 .hero{padding:72px 0 28px}
 .eyebrow{
@@ -184,7 +184,7 @@ h1{
 }
 .quiet .btn{margin-top:18px}
 
-.footer{padding:28px 0 56px;border-top:1px solid var(--line)}
+.footer{padding:28px 0 56px;border-top:1px solid var(--line);background:var(--bg);}
 .links{display:flex;flex-wrap:wrap;gap:14px 22px;color:var(--muted);font-size:16px}
 .links a:hover{color:var(--ink)}
 
@@ -225,7 +225,7 @@ main>.hero+section{padding-top:36px}
 .price small{display:block;margin-top:4px;color:var(--muted);font-family:var(--sans);font-size:15px}
 .limit{margin:8px 0 14px;font-size:16px}
 .features{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px;font-size:16px;color:var(--muted)}
-.plan.featured{outline:1px solid var(--gold)}
+.plan.featured{outline:2px solid var(--gold)}
 .more{margin:28px 0 8px;padding:32px;background:var(--bg-2);border-radius:18px}
 .faq details{border-top:1px solid var(--line)}
 .faq summary{padding:20px 0;cursor:pointer;font-size:20px;font-family:var(--serif)}
