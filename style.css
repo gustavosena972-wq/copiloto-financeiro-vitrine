@@ -263,3 +263,5 @@ main>.hero+section{padding-top:36px}
   .hero p{font-size:18px}
   .section{padding:64px 0}
 }
+
+.plan-cta{display:flex;margin-top:14px;width:100%;}
