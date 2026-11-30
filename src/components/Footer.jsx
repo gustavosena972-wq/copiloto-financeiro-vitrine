@@ -10,7 +10,7 @@ export function Footer({ onSelectTab }) {
             {item.label}
           </button>
         ))}
-        <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">Privacidade</a>
+        <a href="/copiloto-financeiro-vitrine/privacidade.html">Privacidade</a>
         <a href="/copiloto-financeiro-vitrine/termos.html">Termos</a>
         <a href="/copiloto-financeiro-vitrine/excluir-conta.html">Excluir conta</a>
       </div>
