@@ -14,43 +14,73 @@
   --font-serif: "Fraunces", Georgia, serif;
 }
 
+:root {
+  --bg-cream: #f4efe6;
+  --bg-white: #ffffff;
+  --bg-dark: #111111;
+  --bg-dark-elevated: #1f1f1f;
+  --text-primary: #111111;
+  --text-secondary: #4d4d4d;
+  --text-muted: #6d6a63;
+  --text-on-dark: #f4efe6;
+  --text-on-dark-muted: #c9c3b8;
+  --border-subtle: #e6e0d6;
+  --border-dark: #303030;
+  --blue-primary: #0c4a6e;
+  --blue-hover: #083a56;
+  --blue-light: #8ec4de;
+  --blue-soft: #eaf4f8;
+  --blue-border: #b8d8e7;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+}
+
 @layer base {
   html { scroll-behavior: smooth; }
   body {
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: var(--bg-cream);
+    color: var(--text-primary);
     font-family: var(--font-sans);
   }
-  h1, h2, h3 { font-family: var(--font-serif); font-weight: 520; letter-spacing: -0.03em; }
-  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 520;
+    letter-spacing: -0.03em;
+  }
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-:root {
-  --bg-cream: #F5F3EE;
-  --bg-white: #FFFFFF;
-  --bg-dark: #141413;
-  --bg-dark-elevated: #1E1E1C;
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-cream);
+  color: var(--text-primary);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
 
-  --text-primary: #141413;
-  --text-secondary: #4A4945;
-  --text-muted: #6E6C65;
-  --text-on-dark: #F5F3EE;
-  --text-on-dark-muted: #B8B5AD;
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-  --border-subtle: #E2DDD5;
-  --border-dark: #2E2E2B;
+button {
+  font-family: inherit;
+}
 
-  --blue-primary: #1D4ED8;
-  --blue-hover: #1E40AF;
-  --blue-light: #60A5FA;
-  --blue-soft: #EFF6FF;
-  --blue-border: #BFDBFE;
-
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--blue-primary);
+  outline-offset: 2px;
 }
 
 *,
@@ -578,9 +608,10 @@ a:focus-visible {
 }
 
 .plan-card.is-featured {
-  background: var(--bg-dark);
-  color: var(--text-on-dark);
-  border-color: var(--bg-dark);
+  background: var(--bg-white);
+  color: var(--text-primary);
+  border-color: var(--blue-primary);
+  box-shadow: 0 12px 30px rgba(12, 74, 110, 0.08);
 }
 
 .plan-header-row {
@@ -613,7 +644,7 @@ a:focus-visible {
 }
 
 .plan-card.is-featured .plan-audience {
-  color: var(--text-on-dark-muted);
+  color: var(--text-secondary);
 }
 
 .plan-pricing {
@@ -634,7 +665,7 @@ a:focus-visible {
 }
 
 .plan-card.is-featured .plan-period {
-  color: var(--text-on-dark-muted);
+  color: var(--text-muted);
 }
 
 .plan-daily {
@@ -647,8 +678,8 @@ a:focus-visible {
 }
 
 .plan-card.is-featured .plan-daily {
-  color: var(--text-on-dark-muted);
-  border-bottom-color: var(--border-dark);
+  color: var(--text-muted);
+  border-bottom-color: var(--border-subtle);
 }
 
 .plan-features {
@@ -674,7 +705,7 @@ a:focus-visible {
 }
 
 .plan-card.is-featured .feature-dot {
-  color: var(--blue-light);
+  color: var(--blue-primary);
 }
 
 .plan-card-footer {
@@ -690,7 +721,7 @@ a:focus-visible {
 }
 
 .plan-card.is-featured .plan-note {
-  color: var(--text-on-dark-muted);
+  color: var(--text-muted);
 }
 
 .info-banner {
