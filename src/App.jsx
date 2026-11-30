@@ -4,259 +4,81 @@ import {
   APP_FEATURES,
   FAQS,
   NAV_ITEMS,
-  PLAN_FAQ,
   PLANS,
   PLAY_STORE_URL,
-  REASONS,
   RESOURCE_GROUPS,
   SECURITY_PILLARS,
-  TOOLS,
 } from './data/content';
 import { Navbar } from './components/Navbar';
 import { HeroPreview } from './components/HeroPreview';
 import { PlanCard } from './components/PlanCard';
-import { PlanRecommender } from './components/PlanRecommender';
 import { Footer } from './components/Footer';
 
 const VALID_TABS = new Set(NAV_ITEMS.map((item) => item.id));
-
-const META = {
-  inicio: [
-    'Copiloto Financeiro — Controle financeiro pessoal e familiar',
-    'Tenha mais clareza sobre sua vida financeira: receitas, despesas, cartões, contas, metas e patrimônio sem conectar sua conta bancária.',
-  ],
-  recursos: [
-    'Recursos — Copiloto Financeiro',
-    'Conheça as áreas do Copiloto para organizar receitas, despesas, cartões, contas, família, metas, patrimônio e relatórios.',
-  ],
-  app: [
-    'App — Copiloto Financeiro',
-    'Conheça o aplicativo Android, seus principais recursos e como começar pela Google Play.',
-  ],
-  planos: [
-    'Planos — Copiloto Financeiro',
-    'Compare Pro, Max e Ultra, os recursos de cada plano e os 30 dias de acesso sem renovação automática.',
-  ],
-  seguranca: [
-    'Segurança — Copiloto Financeiro',
-    'Entenda como o Copiloto trata os dados cadastrados e por que ele não acessa sua conta bancária.',
-  ],
-  sobre: [
-    'Sobre — Copiloto Financeiro',
-    'Conheça a proposta do Copiloto Financeiro e o projeto independente responsável pelo aplicativo.',
-  ],
-  duvidas: [
-    'Central de dúvidas — Copiloto Financeiro',
-    'Respostas sobre aplicativo, planos, família, IA Tamanduá, privacidade, contratação e acesso.',
-  ],
-};
 
 function getInitialTab() {
   const hash = window.location.hash.replace('#', '').trim();
   return VALID_TABS.has(hash) ? hash : 'inicio';
 }
 
-function updateMeta(tab) {
-  const [title, description] = META[tab] ?? META.inicio;
-  document.title = title;
-
-  let meta = document.querySelector('meta[name="description"]');
-  if (!meta) {
-    meta = document.createElement('meta');
-    meta.name = 'description';
-    document.head.appendChild(meta);
-  }
-  meta.content = description;
-}
-
 function PageIntro({ eyebrow, title, text }) {
   return (
-    <section className="hero-section">
+    <section className="page-intro">
       <div className="container">
-        <div className="hero-copy">
-          <span className="eyebrow">{eyebrow}</span>
-          <h1>{title}</h1>
-          <p className="hero-lead">{text}</p>
-        </div>
+        <span className="eyebrow">{eyebrow}</span>
+        <h1>{title}</h1>
+        <p className="hero-lead">{text}</p>
       </div>
     </section>
   );
 }
 
-function AppShowcase() {
+function SimpleSection({ title, text, children, tone = 'cream' }) {
   return (
-    <section className="section section-white">
+    <section className={`section section-${tone}`}>
       <div className="container">
-        <div className="section-head">
-          <span className="eyebrow">Veja por dentro</span>
-          <h2>Veja por dentro do Copiloto Financeiro.</h2>
-          <p>
-            Aqui você pode conhecer visualmente a experiência do aplicativo antes de
-            baixar. Veja a tela inicial, a visão das finanças, cartões, contas e metas.
-          </p>
-        </div>
-
-        <div className="app-preview">
-          <div className="preview-top">
-            <span>Copiloto Financeiro</span>
-            <small>Visão geral</small>
+        {(title || text) && (
+          <div className="section-head">
+            {title && <h2>{title}</h2>}
+            {text && <p>{text}</p>}
           </div>
-
-          <div className="app-panels">
-            <div className="app-panel app-panel-main">
-              <small>Saldo disponível</small>
-              <strong>R$ 4.820,00</strong>
-              <div className="panel-row">
-                <span>Receitas</span>
-                <b>R$ 7.500,00</b>
-              </div>
-              <div className="panel-row">
-                <span>Despesas</span>
-                <b>R$ 2.680,00</b>
-              </div>
-            </div>
-
-            <div className="app-panel">
-              <small>Despesas</small>
-              <div className="bars">
-                <i />
-                <i />
-                <i />
-                <i />
-                <i />
-              </div>
-              <b>Este mês</b>
-            </div>
-
-            <div className="app-panel">
-              <small>Cartões e contas</small>
-              <div className="list-line">
-                <span>Cartão principal</span>
-                <b>R$ 840</b>
-              </div>
-              <div className="list-line">
-                <span>Conta corrente</span>
-                <b>R$ 2.410</b>
-              </div>
-            </div>
-
-            <div className="app-panel">
-              <small>Metas</small>
-              <div className="goal">
-                <span>Reserva</span>
-                <b>68%</b>
-              </div>
-              <div className="goal-track"><span /></div>
-              <div className="goal">
-                <span>Viagem</span>
-                <b>42%</b>
-              </div>
-              <div className="goal-track"><span /></div>
-            </div>
-          </div>
-
-          <div className="app-nav">
-            <span>Início</span>
-            <span>Finanças</span>
-            <span>Cartões</span>
-            <span>Metas</span>
-          </div>
-        </div>
-
-        <div className="hero-actions app-page-actions">
-          <a className="btn btn-primary" href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
-            Baixar na Google Play
-          </a>
-        </div>
+        )}
+        {children}
       </div>
     </section>
   );
 }
 
-function ResourcesPage() {
+function FAQPage() {
+  const [open, setOpen] = useState(null);
+
   return (
     <>
       <PageIntro
-        eyebrow="Recursos"
-        title="Mais do que registrar: acompanhe sua vida financeira em um só lugar."
-        text="Conheça a experiência do aplicativo e veja como cada área ajuda a organizar sua vida financeira: receitas, despesas, cartões, contas, família, metas e patrimônio."
+        eyebrow="Dúvidas"
+        title="Respostas curtas."
+        text="Preço, banco, acesso e exclusão, sem rodeio."
       />
-
-      <AppShowcase />
-
-      <section className="section">
-        <div className="container">
-          {RESOURCE_GROUPS.map((group) => (
-            <div className="content-group" key={group.title}>
-              <div className="section-head">
-                <h2>{group.title}</h2>
-                <p>{group.description}</p>
-              </div>
-
-              <div className="reasons-grid">
-                {group.items.map((item) => (
-                  <article className="reason-card" key={item.title}>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                  </article>
-                ))}
-              </div>
+      <section className="section section-cream">
+        <div className="container faq-accordion">
+          {FAQS.map((faq, index) => (
+            <div className="faq-row" key={faq.question}>
+              <button
+                type="button"
+                className="faq-question"
+                aria-expanded={open === index}
+                onClick={() => setOpen(open === index ? null : index)}
+              >
+                <span className="faq-marker">{open === index ? '▼' : '▶'}</span>
+                <span>{faq.question}</span>
+              </button>
+              {open === index && (
+                <div className="faq-answer">
+                  <p>{faq.answer}</p>
+                </div>
+              )}
             </div>
           ))}
-
-          <div className="cta-inline">
-            <a className="btn btn-primary" href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
-              Baixar e conhecer o app
-            </a>
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
-
-function AppPage({ onSelectTab }) {
-  return (
-    <>
-      <PageIntro
-        eyebrow="O aplicativo"
-        title="Organize sua vida financeira dentro do Copiloto."
-        text="Veja o que o aplicativo oferece, entenda como começar e baixe pela Google Play. Os planos e preços ficam concentrados na página de Planos."
-      />
-
-      <section className="section section-white">
-        <div className="container">
-          <div className="section-head">
-            <h2>O que você encontra no app</h2>
-            <p>Receitas e despesas, cartões e contas, família, metas, patrimônio e relatórios reunidos para acompanhar sua organização financeira.</p>
-          </div>
-
-          <div className="reasons-grid">
-            {APP_FEATURES.map((item) => (
-              <article className="reason-card" key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="compare-grid">
-            <article className="compare-card">
-              <h3>Quer ver o aplicativo por dentro?</h3>
-              <p>Na página de Recursos você encontra a apresentação visual das principais áreas do Copiloto.</p>
-              <button type="button" className="btn btn-secondary" onClick={() => onSelectTab('recursos')}>
-                Ver recursos e telas
-              </button>
-            </article>
-
-            <article className="compare-card">
-              <h3>Quanto custa?</h3>
-              <p>O Copiloto é pago e oferece Pro, Max e Ultra, todos com 30 dias de acesso e sem renovação automática.</p>
-              <button type="button" className="btn btn-secondary" onClick={() => onSelectTab('planos')}>
-                Comparar planos
-              </button>
-            </article>
-          </div>
         </div>
       </section>
     </>
@@ -267,40 +89,25 @@ function SecurityPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Segurança e privacidade"
-        title="Saiba onde os dados ficam e como o serviço os trata."
-        text="O Copiloto não acessa sua conta bancária. As informações financeiras usadas pelos recursos são cadastradas por você e tratadas para permitir o funcionamento do aplicativo."
+        eyebrow="Segurança"
+        title="Seus números ficam onde você colocou."
+        text="Linguagem direta: o que o app guarda, onde, e o que ele não acessa."
       />
-
-      <section className="section">
-        <div className="container">
-          <div className="reasons-grid">
-            {SECURITY_PILLARS.map((pillar) => (
-              <article key={pillar.title} className="reason-card">
-                <h3>{pillar.title}</h3>
-                <p>{pillar.description}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="info-banner">
-            <strong>Sobre transferências internacionais</strong>
-            <span>
-              A existência de infraestrutura fora do Brasil não significa que todos os
-              dados sejam armazenados fora do país. A Política de Privacidade descreve
-              as estruturas utilizadas e as regras aplicáveis às transferências
-              internacionais.
-            </span>
-          </div>
-
-          <div className="hero-actions app-page-actions">
-            <a className="btn btn-secondary" href="privacidade.html">
-              Ver Política de Privacidade
-            </a>
-            <a className="btn btn-secondary" href="excluir-conta.html">
-              Excluir conta
-            </a>
-          </div>
+      <section className="section section-cream">
+        <div className="container stacked-content">
+          <article>
+            <h2>Você cadastra</h2>
+            <p>Receitas, despesas e o resto entram pelo app. Nada vem do banco.</p>
+          </article>
+          <article>
+            <h2>Onde fica</h2>
+            <p>Servidores na região de São Paulo. Há infraestrutura alternativa no Reino Unido e nos EUA.</p>
+          </article>
+          <article>
+            <h2>O que não faz</h2>
+            <p>Não lê a conta bancária e não publica nota de loja que ainda não existe.</p>
+          </article>
+          <p className="legal-note">Detalhe jurídico na <a href="privacidade.html">Política de Privacidade</a>.</p>
         </div>
       </section>
     </>
@@ -312,66 +119,112 @@ function AboutPage() {
     <>
       <PageIntro
         eyebrow="Sobre"
-        title="Um projeto independente para organizar a vida financeira."
-        text="Conheça a proposta do Copiloto Financeiro e a pessoa responsável por seu desenvolvimento."
+        title="Um app Android para organizar o mês."
+        text="Controle pessoal e familiar. Você cadastra receitas, despesas, cartões, contas, metas e patrimônio. Não há versão web."
       />
-
-      <section className="section section-white">
-        <div className="container">
-          {ABOUT_SECTIONS.map((section) => (
-            <div className="content-group" key={section.title}>
-              <div className="section-head">
-                <span className="eyebrow">{section.eyebrow}</span>
-                <h2>{section.title}</h2>
-                <p>{section.description}</p>
-              </div>
-
-              <div className="reasons-grid">
-                {section.items.map((item) => (
-                  <article className="reason-card" key={item.title}>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                  </article>
-                ))}
-              </div>
+      <section className="section section-cream">
+        <div className="container about-copy">
+          <p>A pergunta da vitrine é prática: para onde o dinheiro está indo. A resposta vem do que a pessoa lança, não de uma conexão com o banco.</p>
+          <p>A história de quem faz o app fica para quando houver o que contar. Aqui o foco é o uso.</p>
+          {ABOUT_SECTIONS.length > 0 && (
+            <div className="about-source-details">
+              {ABOUT_SECTIONS[0].items.slice(0, 2).map((item) => (
+                <article key={item.title}>
+                  <h2>{item.title}</h2>
+                  <p>{item.description}</p>
+                </article>
+              ))}
             </div>
-          ))}
+          )}
         </div>
       </section>
     </>
   );
 }
 
-function FAQPage() {
-  const categories = [...new Set(FAQS.map((faq) => faq.category))];
+function ResourcesPage() {
+  const cards = [
+    { title: 'O mês', description: 'O que entrou e o que saiu, na ordem em que você lançou.' },
+    { title: 'Cartões e contas', description: 'Cada compromisso que você cadastrou, separado por onde ele está.' },
+    { title: 'Metas', description: 'Um objetivo ao lado do que já foi separado para ele.' },
+    { title: 'Margem', description: 'Entradas e saídas do período, para ver o que sobrou.' },
+  ];
 
   return (
     <>
       <PageIntro
-        eyebrow="Central de dúvidas"
-        title="Perguntas e respostas sobre o Copiloto Financeiro."
-        text="Reunimos as principais dúvidas sobre o aplicativo, planos, uso familiar, privacidade e contratação para ajudar você a entender o produto antes de começar."
+        eyebrow="Recursos"
+        title="Para onde o seu dinheiro está indo?"
+        text="Um lugar para o mês da casa: receitas, despesas, cartões, contas, metas e patrimônio."
       />
-
-      <section className="section">
+      <section className="section section-cream">
         <div className="container">
-          <div className="faq-list">
-            {categories.map((category) => (
-              <div className="content-group faq-group" key={category}>
-                <div className="section-head">
-                  <h2>{category}</h2>
-                </div>
-
-                <div className="faq-list">
-                  {FAQS.filter((faq) => faq.category === category).map((faq) => (
-                    <article key={faq.question} className="faq-item">
-                      <h3>{faq.question}</h3>
-                      <p>{faq.answer}</p>
-                    </article>
-                  ))}
-                </div>
-              </div>
+          <div className="feature-grid">
+            {cards.map((card, index) => (
+              <article className={`feature-card ${index === 0 ? 'is-featured' : ''}`} key={card.title}>
+                <h2>{card.title}</h2>
+                <p>{card.description}</p>
+              </article>
             ))}
+          </div>
+
+          <div className="app-example">
+            <div className="app-example-label">EXEMPLO DE TELA</div>
+            <h2>O mês</h2>
+            <div className="app-example-row"><span>Salário</span><b>Entrada</b></div>
+            <div className="app-example-row"><span>Mercado</span><b>Saída</b></div>
+            <div className="app-example-row"><span>Aluguel</span><b>Saída</b></div>
+            <div className="app-example-row"><span>Transporte</span><b>Saída</b></div>
+          </div>
+
+          <div className="resource-details">
+            {RESOURCE_GROUPS.map((group) => (
+              <article key={group.title}>
+                <h2>{group.title}</h2>
+                <p>{group.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function AppPage() {
+  return (
+    <>
+      <PageIntro
+        eyebrow="Android · Google Play"
+        title="Para onde o seu dinheiro está indo?"
+        text="Um lugar para o mês da casa: receitas, despesas, cartões, contas, metas e patrimônio."
+      />
+      <section className="section section-cream">
+        <div className="container">
+          <a className="btn btn-primary" href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+            Baixar na Play
+          </a>
+
+          <div className="app-page-heading">
+            <h2>Olhe uma parte de cada vez</h2>
+          </div>
+
+          <div className="feature-grid">
+            {APP_FEATURES.slice(0, 4).map((item, index) => (
+              <article className={`feature-card ${index === 0 ? 'is-featured' : ''}`} key={item.title}>
+                <h2>{item.title}</h2>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="app-example">
+            <div className="app-example-label">EXEMPLO DE TELA</div>
+            <h2>O mês</h2>
+            <div className="app-example-row"><span>Salário</span><b>Entrada</b></div>
+            <div className="app-example-row"><span>Mercado</span><b>Saída</b></div>
+            <div className="app-example-row"><span>Aluguel</span><b>Saída</b></div>
+            <div className="app-example-row"><span>Transporte</span><b>Saída</b></div>
           </div>
         </div>
       </section>
@@ -381,210 +234,51 @@ function FAQPage() {
 
 function PlansPage() {
   return (
-    <section className="section section-cream">
-      <div className="container">
-        <div className="section-head">
-          <span className="eyebrow">Planos e ferramentas</span>
-          <h2>Escolha o acesso que combina com o tamanho da família e o uso da IA.</h2>
-          <p>
-            Todos os planos incluem organização financeira, tabelas e margem de lucro.
-            O que muda é o número de membros e o limite da IA Tamanduá. Cada contratação
-            vale 30 dias, sem renovação automática, pela Google Play.
-          </p>
+    <>
+      <PageIntro
+        eyebrow="Planos"
+        title="Escolha pelo tamanho da casa."
+        text="30 dias na Google Play, sem renovar sozinho. Pro para duas pessoas, Max para a família, Ultra quando a casa inteira entra."
+      />
+      <section className="section section-cream">
+        <div className="container plans-page-grid">
+          {PLANS.map((plan) => <PlanCard key={plan.id} plan={plan} />)}
         </div>
-
-        <PlanRecommender />
-
-        <div className="plans-grid">
-          {PLANS.map((plan) => (
-            <PlanCard key={plan.id} plan={plan} />
-          ))}
-        </div>
-
-        <div className="plans-support-grid">
-          {PLAN_FAQ.map((item) => (
-            <article className="reason-card" key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
-          ))}
-        </div>
-
-        <div className="info-banner">
-          <strong>Sobre a cota da IA Tamanduá</strong>
-          <span>
-            Pro: 30 usos. Max: 100. Ultra: 300. Se a cota acabar antes dos 30 dias,
-            apenas a IA fica pausada — o restante do aplicativo continua funcionando normalmente.
-          </span>
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
 
 function HomePage({ onSelectTab }) {
   return (
     <>
-      <section className="section section-cream hero-section">
+      <section className="section section-cream home-hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <span className="eyebrow">Controle financeiro pessoal e familiar</span>
-            <h1>Tenha mais clareza sobre sua vida financeira.</h1>
-            <p className="hero-lead">
-              Veja para onde seu dinheiro está indo e mantenha receitas, despesas,
-              cartões, contas, metas e patrimônio reunidos para você acompanhar o que
-              está acontecendo e tomar decisões com mais clareza — sem conectar sua
-              conta bancária.
-            </p>
-
+            <span className="eyebrow">Android · Google Play</span>
+            <h1>Para onde o seu dinheiro está indo?</h1>
+            <p className="hero-lead">Um lugar para o mês da casa: receitas, despesas, cartões, contas, metas e patrimônio.</p>
             <div className="hero-actions">
-              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                Baixar na Google Play
-              </a>
-              <button type="button" className="btn btn-secondary" onClick={() => onSelectTab('app')}>
-                Conhecer o aplicativo
-              </button>
+              <a className="btn btn-primary" href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">Baixar na Play</a>
+              <button className="btn btn-secondary" type="button" onClick={() => onSelectTab('recursos')}>Conhecer o app</button>
             </div>
           </div>
-
           <HeroPreview />
         </div>
       </section>
 
-      <section className="section section-white">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Por que escolher o Copiloto</span>
-            <h2>Menos informação espalhada. Mais clareza para organizar o mês.</h2>
-            <p>
-              O Copiloto foi pensado para transformar vários registros financeiros em
-              uma visão mais simples do que entra, do que sai e do que você quer alcançar.
-            </p>
-          </div>
-
-          <div className="reasons-grid">
-            {REASONS.map((reason) => (
-              <article key={reason.title} className="reason-card">
-                <span className="reason-tag">{reason.tag}</span>
-                <h3>{reason.title}</h3>
-                <p>{reason.description}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="hero-actions app-page-actions">
-            <button type="button" className="btn btn-secondary" onClick={() => onSelectTab('recursos')}>
-              Ver o aplicativo por dentro
-            </button>
-            <button type="button" className="btn btn-secondary" onClick={() => onSelectTab('planos')}>
-              Conhecer os planos
-            </button>
-          </div>
+      <SimpleSection title="Olhe uma parte de cada vez" text="Cada área responde a uma pergunta simples do mês." tone="cream">
+        <div className="feature-grid">
+          <article className="feature-card is-featured"><h2>O mês</h2><p>O que entrou e o que saiu, na ordem em que você lançou.</p></article>
+          <article className="feature-card"><h2>Cartões e contas</h2><p>Cada compromisso que você cadastrou, separado por onde ele está.</p></article>
+          <article className="feature-card"><h2>Metas</h2><p>Um objetivo ao lado do que já foi separado para ele.</p></article>
+          <article className="feature-card"><h2>Margem</h2><p>Entradas e saídas do período, para ver o que sobrou.</p></article>
         </div>
-      </section>
+      </SimpleSection>
 
       <section className="section section-cream">
         <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Ferramentas nos planos</span>
-            <h2>Tabelas, margem de lucro e IA Tamanduá com limite por plano.</h2>
-            <p>
-              Além de receitas, despesas, cartões, contas, metas e patrimônio, o Copiloto
-              inclui ferramentas para organizar e interpretar o que você cadastrou. A cota
-              da IA sobe do Pro ao Ultra.
-            </p>
-          </div>
-
-          <div className="reasons-grid">
-            {TOOLS.map((tool) => (
-              <article key={tool.title} className="reason-card">
-                <span className="reason-tag">{tool.tag}</span>
-                <h3>{tool.title}</h3>
-                <p>{tool.description}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="hero-actions app-page-actions">
-            <button type="button" className="btn btn-primary" onClick={() => onSelectTab('planos')}>
-              Ver planos e limites
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-white">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Como começar</span>
-            <h2>Você escolhe o plano, baixa o app e começa a organizar.</h2>
-            <p>
-              O caminho é simples: escolha o acesso que combina com sua família e conheça
-              os recursos diretamente no aplicativo.
-            </p>
-          </div>
-
-          <div className="reasons-grid">
-            <article className="reason-card">
-              <span className="reason-tag">01</span>
-              <h3>Escolha seu acesso</h3>
-              <p>Compare Pro, Max e Ultra de acordo com a quantidade de membros e os recursos que você precisa.</p>
-            </article>
-            <article className="reason-card">
-              <span className="reason-tag">02</span>
-              <h3>Baixe pela Google Play</h3>
-              <p>O aplicativo é Android e a contratação é processada pela Google Play.</p>
-            </article>
-            <article className="reason-card">
-              <span className="reason-tag">03</span>
-              <h3>Comece sua organização</h3>
-              <p>Cadastre suas informações e acompanhe sua vida financeira dentro do Copiloto.</p>
-            </article>
-          </div>
-
-          <div className="hero-actions app-page-actions">
-            <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-              Baixar na Google Play
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-cream">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Segurança e privacidade</span>
-            <h2>Clareza também significa saber como seus dados são tratados.</h2>
-            <p>
-              Você cadastra as informações no aplicativo e pode consultar os detalhes
-              sobre tratamento, armazenamento e seus direitos antes de começar.
-            </p>
-          </div>
-
-          <div className="reasons-grid">
-            <article className="reason-card">
-              <h3>Você cadastra as informações</h3>
-              <p>As receitas, despesas e demais informações financeiras utilizadas no aplicativo são inseridas por você.</p>
-            </article>
-            <article className="reason-card">
-              <h3>Sem conexão bancária</h3>
-              <p>O Copiloto não se conecta à sua conta para importar automaticamente suas movimentações.</p>
-            </article>
-            <article className="reason-card">
-              <h3>Entenda o tratamento dos dados</h3>
-              <p>A Política de Privacidade apresenta as informações tratadas, as finalidades de uso e os prestadores envolvidos na operação.</p>
-            </article>
-            <article className="reason-card">
-              <h3>Consulte seus direitos</h3>
-              <p>Saiba como solicitar informações e conhecer os procedimentos relacionados aos seus dados e à sua conta.</p>
-            </article>
-          </div>
-
-          <div className="hero-actions app-page-actions">
-            <a className="btn btn-secondary" href="privacidade.html">
-              Ler a Política de Privacidade
-            </a>
-          </div>
+          <div className="hero-actions"><button className="btn btn-primary" type="button" onClick={() => onSelectTab('planos')}>Escolher plano</button></div>
         </div>
       </section>
     </>
@@ -595,61 +289,29 @@ export default function App() {
   const [activeTab, setActiveTab] = useState(getInitialTab);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      const tab = getInitialTab();
-      setActiveTab(tab);
-      updateMeta(tab);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    updateMeta(activeTab);
+    const handleHashChange = () => setActiveTab(getInitialTab());
     window.addEventListener('hashchange', handleHashChange);
-
     return () => window.removeEventListener('hashchange', handleHashChange);
-  }, [activeTab]);
+  }, []);
 
   const handleSelectTab = (tabId) => {
     setActiveTab(tabId);
     window.history.replaceState(null, '', `#${tabId}`);
-    updateMeta(tabId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <div className="app-shell">
       <Navbar activeTab={activeTab} onSelectTab={handleSelectTab} />
-
       <main>
         {activeTab === 'inicio' && <HomePage onSelectTab={handleSelectTab} />}
         {activeTab === 'recursos' && <ResourcesPage />}
-        {activeTab === 'app' && <AppPage onSelectTab={handleSelectTab} />}
+        {activeTab === 'app' && <AppPage />}
         {activeTab === 'planos' && <PlansPage />}
         {activeTab === 'seguranca' && <SecurityPage />}
         {activeTab === 'sobre' && <AboutPage />}
         {activeTab === 'duvidas' && <FAQPage />}
-
-        {activeTab !== 'inicio' && (
-          <section className="section section-dark cta-banner">
-            <div className="container cta-banner-inner">
-              <div>
-                <span className="eyebrow eyebrow-light">Disponível para Android</span>
-                <h2>Baixe o Copiloto Financeiro</h2>
-                <p>Escolha seu plano e tenha controle dos seus números por 30 dias.</p>
-              </div>
-
-              <a
-                href={PLAY_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-accent"
-              >
-                Baixar na Google Play
-              </a>
-            </div>
-          </section>
-        )}
       </main>
-
       <Footer onSelectTab={handleSelectTab} />
     </div>
   );
