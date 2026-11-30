@@ -10,7 +10,6 @@ import {
   SECURITY_PILLARS,
 } from './data/content';
 import { Navbar } from './components/Navbar';
-import { HeroPreview } from './components/HeroPreview';
 import { PlanCard } from './components/PlanCard';
 import { Footer } from './components/Footer';
 
@@ -263,7 +262,6 @@ function HomePage({ onSelectTab }) {
               <button className="btn btn-secondary" type="button" onClick={() => onSelectTab('recursos')}>Conhecer o app</button>
             </div>
           </div>
-          <HeroPreview />
         </div>
       </section>
 
@@ -273,6 +271,15 @@ function HomePage({ onSelectTab }) {
           <article className="feature-card"><h2>Cartões e contas</h2><p>Cada compromisso que você cadastrou, separado por onde ele está.</p></article>
           <article className="feature-card"><h2>Metas</h2><p>Um objetivo ao lado do que já foi separado para ele.</p></article>
           <article className="feature-card"><h2>Margem</h2><p>Entradas e saídas do período, para ver o que sobrou.</p></article>
+        </div>
+
+        <div className="app-example home-app-example">
+          <div className="app-example-label">EXEMPLO DE TELA</div>
+          <h2>O mês</h2>
+          <div className="app-example-row"><span>Salário</span><b>Entrada</b></div>
+          <div className="app-example-row"><span>Mercado</span><b>Saída</b></div>
+          <div className="app-example-row"><span>Aluguel</span><b>Saída</b></div>
+          <div className="app-example-row"><span>Transporte</span><b>Saída</b></div>
         </div>
       </SimpleSection>
 
