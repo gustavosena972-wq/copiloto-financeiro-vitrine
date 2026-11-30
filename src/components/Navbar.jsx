@@ -10,16 +10,16 @@ export function Navbar({ activeTab, onSelectTab }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
-      <div className="mx-auto flex w-[min(72rem,calc(100%-2rem))] flex-wrap items-center gap-4 py-4">
-        <a href="#inicio" className="flex items-center gap-3 font-serif text-xl tracking-tight" onClick={(e) => { e.preventDefault(); select('inicio'); }}>
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-ocean text-xs font-semibold tracking-wide text-white">CF</span>
-          Copiloto Financeiro
+    <header className="topbar">
+      <div className="container topbar-inner">
+        <a href="#inicio" className="brand" onClick={(e) => { e.preventDefault(); select('inicio'); }}>
+          <span className="brand-mark" aria-hidden="true">CF</span>
+          <span className="brand-text">Copiloto Financeiro</span>
         </a>
 
         <button
           type="button"
-          className="ml-auto grid h-11 w-11 place-items-center rounded-xl border border-line text-xl md:hidden"
+          className="menu-toggle"
           aria-expanded={open}
           aria-label={open ? 'Fechar menu' : 'Abrir menu'}
           onClick={() => setOpen((value) => !value)}
@@ -27,13 +27,13 @@ export function Navbar({ activeTab, onSelectTab }) {
           {open ? '×' : '☰'}
         </button>
 
-        <nav className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-1 md:ml-auto md:flex md:w-auto md:flex-row md:items-center md:gap-5`} aria-label="Navegação principal">
+        <nav className={`nav-links ${open ? 'is-open' : ''}`} aria-label="Navegação principal">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
               type="button"
               aria-current={activeTab === item.id ? 'page' : undefined}
-              className={`min-h-11 border-0 bg-transparent py-2 text-left text-[15px] ${activeTab === item.id ? 'text-accent' : 'text-muted hover:text-ink'}`}
+              className={`nav-link ${activeTab === item.id ? 'is-active' : ''}`}
               onClick={() => select(item.id)}
             >
               {item.label}
@@ -41,8 +41,8 @@ export function Navbar({ activeTab, onSelectTab }) {
           ))}
         </nav>
 
-        <a className="hidden min-h-11 items-center rounded-xl bg-ocean px-4 text-sm font-semibold text-white md:inline-flex" href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
-          Google Play
+        <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="nav-play">
+          Baixar na Google Play
         </a>
       </div>
     </header>
