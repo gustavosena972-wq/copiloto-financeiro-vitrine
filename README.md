@@ -55,3 +55,5 @@ Google Play: https://play.google.com/store/apps/details?id=br.com.copiloto.finan
 ## Publicação
 
 O projeto é publicado pelo GitHub Pages através do workflow de deploy. Alterar arquivos no repositório cria uma nova versão do código; a versão pública depende da conclusão do build e do deploy do GitHub Actions.
+
+O workflow de publicação executa primeiro o build do React e depois publica o artefato no GitHub Pages. Os commits enviados em sequência não cancelam mais automaticamente a execução anterior: cada execução pode terminar e ficar registrada separadamente no histórico do GitHub Actions.
