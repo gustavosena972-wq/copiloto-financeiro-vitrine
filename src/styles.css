@@ -102,8 +102,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue-primary); 
   gap: 10px;
   margin-left: auto;
 }
-  margin-left: auto;
-}
 
 .nav-link {
   border: 0;
