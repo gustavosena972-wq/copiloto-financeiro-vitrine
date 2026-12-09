@@ -255,8 +255,8 @@ function HomePage({ onSelectTab }) {
         <div className="container hero-grid">
           <div className="hero-copy">
             <span className="eyebrow">Android · Google Play</span>
-            <h1>Para onde o seu dinheiro está indo?</h1>
-            <p className="hero-lead">Um lugar para o mês da casa: receitas, despesas, cartões, contas, metas e patrimônio.</p>
+            <h1>Entenda melhor como seu dinheiro é utilizado.</h1>
+            <p className="hero-lead">Registre receitas e despesas, organize cartões e contas e acompanhe metas e patrimônio em um só lugar, sem conectar sua conta bancária.</p>
             <div className="hero-actions">
               <a className="btn btn-primary" href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" >Baixar na Google Play</a>
               <button className="btn btn-secondary" type="button" onClick={() => onSelectTab('recursos')} >Ver recursos</button>
@@ -265,7 +265,7 @@ function HomePage({ onSelectTab }) {
         </div>
       </section>
 
-      <SimpleSection title="Olhe uma parte de cada vez" text="Acompanhe os registros do dia a dia e tenha mais contexto para suas decisões financeiras." tone="cream">
+      <SimpleSection title="Organize cada parte da sua vida financeira" text="Acompanhe os registros do dia a dia e tenha mais contexto para suas decisões financeiras." tone="cream">
         <div className="feature-grid">
           <article className="feature-card is-featured"><h2>Receitas e despesas</h2><p>Registre entradas e gastos para acompanhar a movimentação financeira do mês.</p></article>
           <article className="feature-card"><h2>Cartões e contas</h2><p>Organize os compromissos cadastrados e consulte cada um com mais facilidade.</p></article>
