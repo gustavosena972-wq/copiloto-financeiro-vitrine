@@ -55,8 +55,8 @@ function FAQPage() {
     <>
       <PageIntro
         eyebrow="Dúvidas"
-        title="Respostas curtas."
-        text="Preço, banco, acesso e exclusão, sem rodeio."
+        title="Antes de escolher, tire suas dúvidas."
+        text="Entenda como funcionam os planos, o cadastro manual, a privacidade e o acesso ao aplicativo."
       />
       <section className="section section-cream">
         <div className="container faq-accordion">
@@ -89,22 +89,22 @@ function SecurityPage() {
     <>
       <PageIntro
         eyebrow="Segurança"
-        title="Seus números ficam onde você colocou."
-        text="Linguagem direta: o que o app guarda, onde, e o que ele não acessa."
+        title="Você mantém o controle das informações."
+        text="Os registros são feitos por você. Veja como os dados são armazenados e quais informações o aplicativo não acessa."
       />
       <section className="section section-cream">
         <div className="container stacked-content">
           <article>
-            <h2>Você cadastra</h2>
-            <p>Receitas, despesas e o resto entram pelo app. Nada vem do banco.</p>
+            <h2>Você registra seus dados</h2>
+            <p>Receitas, despesas e outros dados financeiros são inseridos por você. O aplicativo não importa movimentações bancárias.</p>
           </article>
           <article>
-            <h2>Onde fica</h2>
-            <p>Servidores na região de São Paulo. Há infraestrutura alternativa no Reino Unido e nos EUA.</p>
+            <h2>Onde os dados ficam</h2>
+            <p>A estrutura principal utiliza servidores em São Paulo, com infraestrutura alternativa no Reino Unido e nos Estados Unidos.</p>
           </article>
           <article>
-            <h2>O que não faz</h2>
-            <p>Não lê a conta bancária e não publica nota de loja que ainda não existe.</p>
+            <h2>O que o app não acessa</h2>
+            <p>O Copiloto não entra na sua conta bancária nem importa transações automaticamente.</p>
           </article>
           <p className="legal-note">Detalhe jurídico na <a href="privacidade.html">Política de Privacidade</a>.</p>
         </div>
@@ -118,13 +118,13 @@ function AboutPage() {
     <>
       <PageIntro
         eyebrow="Sobre"
-        title="Um app Android para organizar o mês."
-        text="Controle pessoal e familiar. Você cadastra receitas, despesas, cartões, contas, metas e patrimônio. Não há versão web."
+        title="Organize suas finanças em um só aplicativo."
+        text="Registre receitas e despesas, acompanhe cartões e contas e organize metas e patrimônio. O Copiloto foi pensado para o controle pessoal e familiar no Android."
       />
       <section className="section section-cream">
         <div className="container about-copy">
-          <p>A pergunta da vitrine é prática: para onde o dinheiro está indo. A resposta vem do que a pessoa lança, não de uma conexão com o banco.</p>
-          <p>A história de quem faz o app fica para quando houver o que contar. Aqui o foco é o uso.</p>
+          <p>O Copiloto reúne em um só lugar os registros que ajudam você a entender como o dinheiro entra, sai e é distribuído ao longo do mês.</p>
+          <p>Você mantém os lançamentos sob seu controle: o aplicativo não precisa acessar sua conta bancária para organizar suas informações.</p>
           {ABOUT_SECTIONS.length > 0 && (
             <div className="about-source-details">
               {ABOUT_SECTIONS[0].items.slice(0, 2).map((item) => (
@@ -143,18 +143,18 @@ function AboutPage() {
 
 function ResourcesPage() {
   const cards = [
-    { title: 'O mês', description: 'O que entrou e o que saiu, na ordem em que você lançou.' },
-    { title: 'Cartões e contas', description: 'Cada compromisso que você cadastrou, separado por onde ele está.' },
-    { title: 'Metas', description: 'Um objetivo ao lado do que já foi separado para ele.' },
-    { title: 'Margem', description: 'Entradas e saídas do período, para ver o que sobrou.' },
+    { title: 'Receitas e despesas', description: 'Registre o dinheiro que entrou e os gastos do período para acompanhar a movimentação do mês.' },
+    { title: 'Cartões e contas', description: 'Reúna os cartões e as contas cadastrados e consulte os compromissos ligados a cada um.' },
+    { title: 'Metas', description: 'Cadastre objetivos financeiros e acompanhe os valores que você reservou para cada um.' },
+    { title: 'Resultado do mês', description: 'Compare receitas e despesas registradas para entender o saldo do período.' },
   ];
 
   return (
     <>
       <PageIntro
         eyebrow="Recursos"
-        title="Para onde o seu dinheiro está indo?"
-        text="Um lugar para o mês da casa: receitas, despesas, cartões, contas, metas e patrimônio."
+        title="Entenda melhor como seu dinheiro é utilizado."
+        text="Registre receitas e despesas, organize cartões e contas e acompanhe metas e patrimônio em um só lugar."
       />
       <section className="section section-cream">
         <div className="container">
@@ -195,8 +195,8 @@ function AppPage() {
     <>
       <PageIntro
         eyebrow="Android · Google Play"
-        title="Para onde o seu dinheiro está indo?"
-        text="Um lugar para o mês da casa: receitas, despesas, cartões, contas, metas e patrimônio."
+        title="Veja como o Copiloto pode ajudar na sua rotina." 
+        text="Conheça os recursos para registrar movimentações, organizar compromissos e acompanhar suas metas e seu patrimônio."
       />
       <section className="section section-cream">
         <div className="container">
@@ -205,7 +205,7 @@ function AppPage() {
           </a>
 
           <div className="app-page-heading">
-            <h2>Olhe uma parte de cada vez</h2>
+            <h2>Organize cada parte da sua vida financeira</h2>
           </div>
 
           <div className="feature-grid">
@@ -236,8 +236,8 @@ function PlansPage() {
     <>
       <PageIntro
         eyebrow="Planos"
-        title="Escolha pelo tamanho da casa."
-        text="30 dias na Google Play, sem renovar sozinho. Pro para duas pessoas, Max para a família, Ultra quando a casa inteira entra."
+        title="Um plano para cada tamanho de família."
+        text="Todos oferecem 30 dias de acesso, sem renovação automática. Compare a quantidade de membros e os recursos de cada plano para escolher o que atende sua casa."
       />
       <section className="section section-cream">
         <div className="container plans-page-grid">
@@ -258,19 +258,19 @@ function HomePage({ onSelectTab }) {
             <h1>Para onde o seu dinheiro está indo?</h1>
             <p className="hero-lead">Um lugar para o mês da casa: receitas, despesas, cartões, contas, metas e patrimônio.</p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">Baixar na Play</a>
-              <button className="btn btn-secondary" type="button" onClick={() => onSelectTab('recursos')}>Conhecer o app</button>
+              <a className="btn btn-primary" href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" >Baixar na Google Play</a>
+              <button className="btn btn-secondary" type="button" onClick={() => onSelectTab('recursos')} >Ver recursos</button>
             </div>
           </div>
         </div>
       </section>
 
-      <SimpleSection title="Olhe uma parte de cada vez" text="Cada área responde a uma pergunta simples do mês." tone="cream">
+      <SimpleSection title="Olhe uma parte de cada vez" text="Acompanhe os registros do dia a dia e tenha mais contexto para suas decisões financeiras." tone="cream">
         <div className="feature-grid">
-          <article className="feature-card is-featured"><h2>O mês</h2><p>O que entrou e o que saiu, na ordem em que você lançou.</p></article>
-          <article className="feature-card"><h2>Cartões e contas</h2><p>Cada compromisso que você cadastrou, separado por onde ele está.</p></article>
-          <article className="feature-card"><h2>Metas</h2><p>Um objetivo ao lado do que já foi separado para ele.</p></article>
-          <article className="feature-card"><h2>Margem</h2><p>Entradas e saídas do período, para ver o que sobrou.</p></article>
+          <article className="feature-card is-featured"><h2>Receitas e despesas</h2><p>Registre entradas e gastos para acompanhar a movimentação financeira do mês.</p></article>
+          <article className="feature-card"><h2>Cartões e contas</h2><p>Organize os compromissos cadastrados e consulte cada um com mais facilidade.</p></article>
+          <article className="feature-card"><h2>Metas</h2><p>Defina objetivos e acompanhe os valores que você já reservou.</p></article>
+          <article className="feature-card"><h2>Saldo do período</h2><p>Compare o que entrou e saiu para entender o resultado dos seus registros.</p></article>
         </div>
 
         <div className="app-example home-app-example">
@@ -285,7 +285,7 @@ function HomePage({ onSelectTab }) {
 
       <section className="section section-cream">
         <div className="container">
-          <div className="hero-actions"><button className="btn btn-primary" type="button" onClick={() => onSelectTab('planos')}>Escolher plano</button></div>
+          <div className="hero-actions"><button className="btn btn-primary" type="button" onClick={() => onSelectTab('planos')} >Ver planos</button></div>
         </div>
       </section>
     </>
