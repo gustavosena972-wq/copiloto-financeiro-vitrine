@@ -6,7 +6,6 @@ import {
   NAV_ITEMS,
   PLANS,
   PLAY_STORE_URL,
-  SECURITY_PILLARS,
 } from './data/content';
 import { Navbar } from './components/Navbar';
 import { PlanCard } from './components/PlanCard';
@@ -77,35 +76,6 @@ function FAQPage() {
               )}
             </div>
           ))}
-        </div>
-      </section>
-    </>
-  );
-}
-
-function SecurityPage() {
-  return (
-    <>
-      <PageIntro
-        eyebrow="Segurança"
-        title="Você mantém o controle das informações."
-        text="Os registros são feitos por você. Veja como os dados são armazenados e quais informações o aplicativo não acessa."
-      />
-      <section className="section section-cream">
-        <div className="container stacked-content">
-          <article>
-            <h2>Você registra seus dados</h2>
-            <p>Receitas, despesas e outros dados financeiros são inseridos por você. O aplicativo não importa movimentações bancárias.</p>
-          </article>
-          <article>
-            <h2>Onde os dados ficam</h2>
-            <p>A estrutura principal utiliza servidores em São Paulo, com infraestrutura alternativa no Reino Unido e nos Estados Unidos.</p>
-          </article>
-          <article>
-            <h2>O que o app não acessa</h2>
-            <p>O Copiloto não entra na sua conta bancária nem importa transações automaticamente.</p>
-          </article>
-          <p className="legal-note">Detalhe jurídico na <a href="privacidade.html">Política de Privacidade</a>.</p>
         </div>
       </section>
     </>
@@ -258,7 +228,6 @@ export default function App() {
         {activeTab === 'inicio' && <HomePage onSelectTab={handleSelectTab} />}
         {activeTab === 'app' && <AppPage />}
         {activeTab === 'planos' && <PlansPage />}
-        {activeTab === 'seguranca' && <SecurityPage />}
         {activeTab === 'sobre' && <AboutPage />}
         {activeTab === 'duvidas' && <FAQPage />}
       </main>
