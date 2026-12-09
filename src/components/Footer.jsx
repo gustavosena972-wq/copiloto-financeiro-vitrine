@@ -22,7 +22,7 @@ export function Footer({ onSelectTab }) {
           ))}
           <a href="privacidade.html" className="footer-link-btn">Privacidade</a>
           <a href="termos.html" className="footer-link-btn">Termos</a>
-          <a href="excluir-conta.html" className="footer-link-btn">Excluir conta</a>
+          <a href="#excluir-conta" className="footer-link-btn">Excluir conta</a>
         </nav>
       </div>
     </footer>
