@@ -16,25 +16,25 @@ export const REASONS = [
     tag: 'Clareza',
     title: 'Saiba para onde o dinheiro está indo',
     description:
-      'Registre receitas e despesas e consulte os movimentos do mês sem depender da memória para acompanhar sua organização.',
+      'Registre o que recebe e o que gasta para consultar a movimentação do mês e entender melhor para onde o dinheiro está indo.',
   },
   {
     tag: 'Compromissos',
     title: 'Veja seus compromissos com mais clareza',
     description:
-      'Organize cartões e contas para ter uma visão mais clara dos compromissos que você cadastrou.',
+      'Cadastre cartões e contas e reúna os compromissos financeiros que fazem parte da sua rotina.',
   },
   {
     tag: 'Família',
     title: 'Organize a vida financeira em família',
     description:
-      'Reúna a organização da casa e acompanhe objetivos compartilhados, conforme os recursos do plano.',
+      'Organize as informações financeiras da casa com os membros incluídos no seu plano.',
   },
   {
     tag: 'Objetivos',
     title: 'Não perca de vista seus objetivos',
     description:
-      'Registre metas e patrimônio e acompanhe as informações que ajudam a visualizar sua evolução ao longo do tempo.',
+      'Cadastre objetivos e informações do seu patrimônio para acompanhar sua evolução financeira ao longo do tempo.',
   },
 ];
 
@@ -43,13 +43,13 @@ export const TOOLS = [
     tag: 'Tabelas',
     title: 'Organização de tabelas',
     description:
-      'Visualize lançamentos em formato tabular para acompanhar o mês com mais clareza.',
+      'Consulte seus lançamentos em tabelas organizadas e veja os registros que compõem a movimentação do mês.',
   },
   {
     tag: 'Resultado',
     title: 'Margem de lucro',
     description:
-      'Acompanhe a relação entre o que entra e o que sai para entender o resultado do período.',
+      'Compare as receitas e despesas cadastradas para entender o saldo do período.',
   },
   {
     tag: 'IA',
@@ -61,7 +61,7 @@ export const TOOLS = [
     tag: 'Privacidade',
     title: 'Sem conexão bancária',
     description:
-      'Você cadastra os dados. O app não importa movimentações da sua conta bancária.',
+      'Você registra as informações no aplicativo. O Copiloto não acessa sua conta bancária nem importa movimentações automaticamente.',
   },
 ];
 
@@ -69,7 +69,7 @@ export const RESOURCE_GROUPS = [
   {
     title: 'Controle financeiro',
     description:
-      'Tenha em um só lugar os principais registros usados para acompanhar o dinheiro que entra, sai e fica comprometido.',
+      'Registre receitas, despesas, cartões e contas em um só lugar para acompanhar o que entra, o que sai e os compromissos do mês.',
     items: [
       { title: 'Receitas', description: 'Cadastre entradas e consulte o que foi recebido no período.' },
       { title: 'Despesas', description: 'Registre gastos e veja os lançamentos que compõem sua movimentação.' },
@@ -80,7 +80,7 @@ export const RESOURCE_GROUPS = [
   {
     title: 'Família',
     description:
-      'Leve a organização financeira para dentro de casa e reúna informações dos membros incluídos no seu plano.',
+      'Organize as informações financeiras da família e reúna os membros permitidos pelo plano contratado.',
     items: [
       { title: 'Membros', description: 'Inclua os membros previstos no plano e organize a estrutura financeira da família.' },
       { title: 'Organização compartilhada', description: 'Reúna as informações financeiras da casa em uma estrutura comum.' },
@@ -90,7 +90,7 @@ export const RESOURCE_GROUPS = [
   {
     title: 'Planejamento',
     description:
-      'Use os registros do dia a dia para acompanhar objetivos e compromissos que fazem parte das suas decisões financeiras.',
+      'Acompanhe metas, dívidas e compromissos usando os registros que você mantém no aplicativo.',
     items: [
       { title: 'Metas', description: 'Cadastre objetivos financeiros e acompanhe os valores registrados para cada um.' },
       { title: 'Acompanhamento', description: 'Consulte seus registros para entender o cenário atual e planejar os próximos passos.' },
@@ -100,7 +100,7 @@ export const RESOURCE_GROUPS = [
   {
     title: 'Patrimônio e relatórios',
     description:
-      'Amplie sua visão para além das movimentações do mês, registrando patrimônio e consultando informações organizadas ao longo do tempo.',
+      'Registre bens e consulte relatórios e históricos para acompanhar sua situação financeira além das movimentações do mês.',
     items: [
       { title: 'Patrimônio', description: 'Cadastre seus bens e acompanhe as informações que compõem seu patrimônio.' },
       { title: 'Relatórios', description: 'Consulte os dados organizados para enxergar sua situação financeira com mais contexto.' },
@@ -112,19 +112,19 @@ export const RESOURCE_GROUPS = [
 export const APP_FEATURES = [
   {
     title: 'Organização do dia a dia',
-    description: 'Registre entradas, saídas, compromissos e informações financeiras em um só lugar.',
+    description: 'Cadastre receitas e despesas, organize cartões e contas e consulte seus principais registros em um só lugar.',
   },
   {
     title: 'Família e objetivos',
-    description: 'Organize membros, acompanhe metas e mantenha uma visão compartilhada conforme o plano.',
+    description: 'Inclua os membros previstos no plano e acompanhe as informações e metas financeiras da família.',
   },
   {
     title: 'Patrimônio e visão geral',
-    description: 'Registre patrimônio e consulte informações organizadas para entender melhor sua evolução.',
+    description: 'Cadastre seus bens e consulte os registros para acompanhar a evolução do seu patrimônio.',
   },
   {
     title: 'Sem conexão bancária',
-    description: 'Você cadastra as informações no aplicativo. O Copiloto não acessa sua conta bancária para importar movimentações.',
+    description: 'Você insere os dados manualmente. O Copiloto não acessa sua conta bancária nem importa transações.',
   },
 ];
 
@@ -264,13 +264,13 @@ export const FAQS = [
     category: 'Sobre o aplicativo',
     question: 'O que é o Copiloto Financeiro?',
     answer:
-      'É um aplicativo Android voltado ao controle financeiro pessoal e familiar. Ele reúne recursos para organizar receitas, despesas, cartões, contas, metas e patrimônio.',
+      'É um aplicativo Android para controle financeiro pessoal e familiar. Nele, você registra receitas e despesas, organiza cartões e contas e acompanha metas e patrimônio.',
   },
   {
     category: 'Sobre o aplicativo',
     question: 'O que posso organizar no aplicativo?',
     answer:
-      'Você pode registrar e acompanhar receitas e despesas, organizar cartões e contas, acompanhar metas financeiras e registrar informações relacionadas ao patrimônio, de acordo com os recursos disponíveis no seu plano.',
+      'Você pode cadastrar receitas e despesas, organizar cartões e contas, acompanhar metas e registrar seu patrimônio. Os recursos disponíveis variam conforme o plano.',
   },
   {
     category: 'Sobre o aplicativo',
@@ -282,7 +282,7 @@ export const FAQS = [
     category: 'Sobre o aplicativo',
     question: 'Preciso conectar minha conta bancária?',
     answer:
-      'Não. As informações financeiras utilizadas pelo aplicativo são cadastradas por você; o Copiloto não depende de acesso à sua conta bancária para buscar esses dados.',
+      'Não. Você registra as informações manualmente. O Copiloto não acessa sua conta bancária nem importa movimentações.',
   },
   {
     category: 'Uso pessoal e familiar',
@@ -294,19 +294,19 @@ export const FAQS = [
     category: 'Uso pessoal e familiar',
     question: 'Qual a diferença entre os planos?',
     answer:
-      'Todos os planos duram 30 dias e incluem organização de tabelas e margem de lucro. O Pro permite até 2 membros e até 30 usos da IA Tamanduá; o Max até 6 membros e 100 usos; o Ultra tem membros ilimitados, até 300 usos, relatórios avançados, patrimônio histórico e simulador.',
+      'Todos os planos oferecem 30 dias de acesso. O Pro inclui até 2 membros; o Max, até 6; e o Ultra, membros ilimitados, relatórios avançados, patrimônio histórico e simulador. Os limites de uso da IA também variam por plano.',
   },
   {
     category: 'Planos e contratação',
     question: 'Qual é o preço final que vou pagar?',
     answer:
-      'Os preços dos planos aparecem na vitrine e a Google Play apresenta o valor final antes de você confirmar a compra, junto das condições aplicáveis.',
+      'Os valores são apresentados na vitrine. Antes de concluir, a Google Play mostra o preço final e as condições da compra para sua confirmação.',
   },
   {
     category: 'Planos e contratação',
     question: 'O que acontece quando meus 30 dias terminam?',
     answer:
-      'O acesso pago termina ao final dos 30 dias contratados e não há renovação automática. Se quiser continuar usando o serviço, você poderá contratar novamente um período de acesso disponível no aplicativo.',
+      'O acesso termina ao fim dos 30 dias contratados, sem renovação automática. Para continuar, você pode contratar um novo período pelo aplicativo.',
   },
   {
     category: 'Planos e contratação',
@@ -342,7 +342,7 @@ export const FAQS = [
     category: 'Privacidade e dados',
     question: 'Como meus dados são tratados?',
     answer:
-      'Os dados cadastrados no aplicativo são tratados para fornecer os recursos de organização financeira e familiar, manter a conta, sincronizar informações autorizadas entre membros e operar segurança, pagamentos e exclusão. A Política de Privacidade detalha as categorias de dados, finalidades e fornecedores envolvidos.',
+      'As informações são utilizadas para oferecer os recursos do aplicativo, manter sua conta e proteger o serviço. A Política de Privacidade explica quais dados são tratados, por quais motivos e quais fornecedores participam da operação.',
   },
   {
     category: 'Privacidade e dados',
