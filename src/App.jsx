@@ -14,7 +14,7 @@ const VALID_TABS = new Set(NAV_ITEMS.map((item) => item.id));
 
 function getInitialTab() {
   const hash = window.location.hash.replace('#', '').trim();
-  return VALID_TABS.has(hash) ? hash : 'inicio';
+  return hash === 'excluir-conta' ? hash : VALID_TABS.has(hash) ? hash : 'inicio';
 }
 
 function PageIntro({ eyebrow, title, text }) {
@@ -242,7 +242,7 @@ function HomePage({ onSelectTab }) {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState(getInitialTab);
-  const isAccountDeletionPage = window.location.pathname.endsWith('/excluir-conta.html');
+  const isAccountDeletionPage = activeTab === 'excluir-conta';
 
   useEffect(() => {
     const handleHashChange = () => setActiveTab(getInitialTab());
