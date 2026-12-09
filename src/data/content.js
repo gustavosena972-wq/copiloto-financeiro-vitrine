@@ -3,7 +3,6 @@ export const PLAY_STORE_URL =
 
 export const NAV_ITEMS = [
   { id: 'inicio', label: 'Início' },
-  { id: 'recursos', label: 'Recursos' },
   { id: 'app', label: 'App' },
   { id: 'planos', label: 'Planos e preços' },
   { id: 'seguranca', label: 'Privacidade e dados' },
@@ -62,50 +61,6 @@ export const TOOLS = [
     title: 'Sem conexão bancária',
     description:
       'Você registra as informações no aplicativo. O Copiloto não acessa sua conta bancária nem importa movimentações automaticamente.',
-  },
-];
-
-export const RESOURCE_GROUPS = [
-  {
-    title: 'Controle financeiro',
-    description:
-      'Registre receitas, despesas, cartões e contas em um só lugar para acompanhar o que entra, o que sai e os compromissos do mês.',
-    items: [
-      { title: 'Receitas', description: 'Cadastre entradas e consulte o que foi recebido no período.' },
-      { title: 'Despesas', description: 'Registre gastos e veja os lançamentos que compõem sua movimentação.' },
-      { title: 'Cartões', description: 'Organize cartões e acompanhe compromissos registrados neles.' },
-      { title: 'Contas', description: 'Mantenha suas contas cadastradas e consulte seus compromissos financeiros.' },
-    ],
-  },
-  {
-    title: 'Família',
-    description:
-      'Organize as informações financeiras da família e reúna os membros permitidos pelo plano contratado.',
-    items: [
-      { title: 'Membros', description: 'Inclua os membros previstos no plano e organize a estrutura financeira da família.' },
-      { title: 'Organização compartilhada', description: 'Reúna as informações financeiras da casa em uma estrutura comum.' },
-      { title: 'Escolha pelo tamanho da família', description: 'Compare Pro, Max e Ultra de acordo com a quantidade de membros que você precisa incluir.' },
-    ],
-  },
-  {
-    title: 'Planejamento',
-    description:
-      'Acompanhe metas, dívidas e compromissos usando os registros que você mantém no aplicativo.',
-    items: [
-      { title: 'Metas', description: 'Cadastre objetivos financeiros e acompanhe os valores registrados para cada um.' },
-      { title: 'Acompanhamento', description: 'Consulte seus registros para entender o cenário atual e planejar os próximos passos.' },
-      { title: 'Dívidas', description: 'Registre compromissos relacionados às dívidas e acompanhe as informações cadastradas.' },
-    ],
-  },
-  {
-    title: 'Patrimônio e relatórios',
-    description:
-      'Registre bens e consulte relatórios e históricos para acompanhar sua situação financeira além das movimentações do mês.',
-    items: [
-      { title: 'Patrimônio', description: 'Cadastre seus bens e acompanhe as informações que compõem seu patrimônio.' },
-      { title: 'Relatórios', description: 'Consulte os dados organizados para enxergar sua situação financeira com mais contexto.' },
-      { title: 'Histórico', description: 'Acompanhe registros anteriores para perceber a evolução das informações cadastradas.' },
-    ],
   },
 ];
 
