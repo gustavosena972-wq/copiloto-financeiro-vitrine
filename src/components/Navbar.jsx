@@ -12,9 +12,8 @@ export function Navbar({ activeTab, onSelectTab }) {
   return (
     <header className="topbar">
       <div className="container topbar-inner">
-        <a href="#inicio" className="brand" onClick={(e) => { e.preventDefault(); select('inicio'); }}>
-          <span className="brand-mark" aria-hidden="true">CF</span>
-          <span className="brand-text">Copiloto Financeiro</span>
+        <a href="#inicio" className="brand" aria-label="Copiloto, início" onClick={(e) => { e.preventDefault(); select('inicio'); }}>
+          <span className="brand-mark">Copiloto</span>
         </a>
 
         <button
