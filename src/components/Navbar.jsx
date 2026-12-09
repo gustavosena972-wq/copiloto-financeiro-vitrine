@@ -27,7 +27,11 @@ export function Navbar({ activeTab, onSelectTab }) {
         </button>
 
         <nav className={`nav-links ${open ? 'is-open' : ''}`} aria-label="Navegação principal">
-          {NAV_ITEMS.map((item) => (
+          {NAV_ITEMS.map((item) => item.id === 'seguranca' ? (
+            <a key={item.id} href="privacidade.html" className="nav-link">
+              {item.label}
+            </a>
+          ) : (
             <button
               key={item.id}
               type="button"
