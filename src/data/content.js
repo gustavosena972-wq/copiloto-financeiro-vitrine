@@ -6,7 +6,6 @@ export const NAV_ITEMS = [
   { id: 'app', label: 'App' },
   { id: 'planos', label: 'Planos e preços' },
   { id: 'seguranca', label: 'Política de Privacidade' },
-  { id: 'sobre', label: 'Sobre' },
   { id: 'duvidas', label: 'Dúvidas frequentes' },
 ];
 
@@ -157,60 +156,6 @@ export const SECURITY_PILLARS = [
     title: 'Acesso, exclusão e direitos',
     description:
       'Há controles de acesso por família e autenticação para proteger as contas. Você pode solicitar acesso, correção, informações sobre compartilhamento, portabilidade quando aplicável e eliminação nos termos da LGPD.',
-  },
-];
-
-export const ABOUT_SECTIONS = [
-  {
-    eyebrow: 'Sobre o produto',
-    title: 'Uma proposta simples: transformar informação espalhada em uma visão mais organizada da vida financeira.',
-    description:
-      'O Copiloto é um aplicativo Android independente, criado por Gustavo Sena, para reunir em um só lugar os registros da rotina financeira pessoal e familiar — com tabelas, margem de lucro e a IA Tamanduá nos planos, sem conectar à conta bancária.',
-    items: [
-      {
-        title: 'Por que o Copiloto existe',
-        description:
-          'Receitas, despesas, cartões, contas, metas e patrimônio costumam ficar espalhados entre anotações, aplicativos e planilhas. O Copiloto nasceu para reunir isso com mais clareza — e para quem prefere cadastrar os dados por conta própria, em vez de abrir a conta bancária para um app terceiro.',
-      },
-      {
-        title: 'Para quem foi pensado',
-        description:
-          'Para quem quer ter mais clareza sobre o próprio dinheiro e também para famílias que desejam organizar suas finanças em conjunto. A proposta não é prometer resultados financeiros, mas oferecer uma estrutura para registrar, acompanhar e entender melhor a própria situação.',
-      },
-    ],
-  },
-  {
-    eyebrow: 'Como pensamos o produto',
-    title: 'Organização antes de complicação.',
-    description:
-      'O foco está em deixar as informações acessíveis sem transformar o controle financeiro em uma tarefa difícil de manter.',
-    items: [
-      {
-        title: '01 · Visão do dia a dia',
-        description:
-          'Acompanhar o que entra, o que sai e os compromissos financeiros ajuda a entender melhor como o dinheiro está sendo utilizado.',
-      },
-      {
-        title: '02 · Planejamento',
-        description:
-          'Metas e organização financeira fazem parte da mesma visão, permitindo acompanhar não apenas o presente, mas também aquilo que você pretende alcançar.',
-      },
-      {
-        title: '03 · Vida pessoal e familiar',
-        description:
-          'O produto também foi pensado para situações em que a organização financeira precisa envolver mais de uma pessoa da família.',
-      },
-      {
-        title: 'Um projeto em evolução',
-        description:
-          'O Copiloto Financeiro é um projeto independente e continua sendo aprimorado a partir das necessidades de organização que fazem sentido para quem utiliza a aplicação.',
-      },
-      {
-        title: 'Uma escolha consciente',
-        description:
-          'O aplicativo não acessa sua conta bancária para importar movimentações. As informações financeiras são cadastradas pelo próprio usuário, que pode consultar como seus dados são tratados na Política de Privacidade.',
-      },
-    ],
   },
 ];
 
