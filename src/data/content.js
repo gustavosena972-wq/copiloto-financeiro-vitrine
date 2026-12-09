@@ -5,7 +5,7 @@ export const NAV_ITEMS = [
   { id: 'inicio', label: 'Início' },
   { id: 'app', label: 'App' },
   { id: 'planos', label: 'Planos e preços' },
-  { id: 'seguranca', label: 'Privacidade e dados' },
+  { id: 'seguranca', label: 'Política de Privacidade' },
   { id: 'sobre', label: 'Sobre' },
   { id: 'duvidas', label: 'Dúvidas frequentes' },
 ];
