@@ -6,7 +6,11 @@ export function Footer({ onSelectTab }) {
     <footer className="footer">
       <div className="container footer-inner">
         <nav className="footer-links" aria-label="Navegação secundária">
-          {NAV_ITEMS.map((item) => (
+          {NAV_ITEMS.map((item) => item.id === 'seguranca' ? (
+            <a key={item.id} href="privacidade.html" className="footer-link-btn">
+              {item.label}
+            </a>
+          ) : (
             <button
               key={item.id}
               type="button"
