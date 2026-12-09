@@ -81,6 +81,69 @@ function FAQPage() {
   );
 }
 
+function AccountDeletionPage() {
+  return (
+    <>
+      <PageIntro
+        eyebrow="Conta e privacidade"
+        title="Solicitação de exclusão de conta"
+        text="Veja como solicitar a exclusão da sua conta e entenda o que acontece com os dados associados ao Copiloto Financeiro."
+      />
+      <section className="section section-cream account-deletion-section">
+        <div className="container account-deletion-content">
+          <div className="account-deletion-panel">
+            <span className="account-deletion-label">Solicitação de exclusão</span>
+            <h2>Você pode iniciar o processo pelo aplicativo.</h2>
+            <p>Acesse <strong>Conta e privacidade</strong> no Copiloto Financeiro e siga as instruções para excluir sua conta. Se não conseguir acessar o aplicativo, entre em contato pelo e-mail de suporte.</p>
+            <a
+              className="btn btn-primary"
+              href="mailto:gustavosena972@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20exclus%C3%A3o%20de%20conta"
+            >
+              Solicitar por e-mail
+            </a>
+          </div>
+
+          <article className="account-deletion-block">
+            <h2>1. Como fazer o pedido</h2>
+            <ol>
+              <li>Abra o Copiloto Financeiro e acesse <strong>Conta e privacidade</strong>.</li>
+              <li>Escolha a opção de exclusão de conta e siga as instruções exibidas pelo aplicativo.</li>
+              <li>Se não conseguir acessar o aplicativo, envie um pedido para <a href="mailto:gustavosena972@gmail.com">gustavosena972@gmail.com</a>.</li>
+            </ol>
+            <p>Não envie senha, código de recuperação, dados bancários ou documentos por canais não solicitados.</p>
+          </article>
+
+          <article className="account-deletion-block">
+            <h2>2. O que será excluído</h2>
+            <p>Após a verificação e conclusão do pedido, a conta de autenticação, o vínculo individual e os dados pessoais que não precisem ser mantidos serão excluídos ou desvinculados, conforme a estrutura do serviço. Se a conta for a única integrante da família, os dados da família também poderão ser excluídos. Dados compartilhados necessários para os demais integrantes poderão permanecer associados à família sem manter o acesso da pessoa que solicitou a exclusão.</p>
+          </article>
+
+          <article className="account-deletion-block">
+            <h2>3. Prazo e retenção</h2>
+            <p>O pedido será analisado e processado em até 30 dias após a confirmação da identidade, salvo necessidade justificada de prazo adicional, que será comunicada ao solicitante. Informações que precisem ser mantidas para cumprir obrigações legais, prevenir fraude, resolver disputas ou proteger direitos poderão ser retidas pelo período permitido. Cópias de segurança podem levar um período limitado para expirar e não serão usadas para fins incompatíveis com a retenção.</p>
+          </article>
+
+          <article className="account-deletion-block">
+            <h2>4. Compras pela Google Play</h2>
+            <p>A exclusão da conta no Copiloto não substitui o gerenciamento de compras ou pagamentos na Google Play. Consulte a própria loja para informações sobre o histórico de compras e as opções disponíveis na sua conta Google.</p>
+          </article>
+
+          <article className="account-deletion-block">
+            <h2>5. Contato</h2>
+            <p>Em caso de dúvidas sobre o pedido, entre em contato com o responsável operacional pelo endereço <a href="mailto:gustavosena972@gmail.com">gustavosena972@gmail.com</a>.</p>
+          </article>
+
+          <p className="account-deletion-note">Nunca envie sua senha ou código de recuperação ao suporte. Esses dados não são necessários para receber uma solicitação de exclusão.</p>
+          <div className="account-deletion-links">
+            <a href="privacidade.html">Política de Privacidade</a>
+            <a href="termos.html">Termos de Uso</a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
 function AppPage() {
   return (
     <>
@@ -179,6 +242,7 @@ function HomePage({ onSelectTab }) {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState(getInitialTab);
+  const isAccountDeletionPage = window.location.pathname.endsWith('/excluir-conta.html');
 
   useEffect(() => {
     const handleHashChange = () => setActiveTab(getInitialTab());
@@ -196,10 +260,12 @@ export default function App() {
     <div className="app-shell">
       <Navbar activeTab={activeTab} onSelectTab={handleSelectTab} />
       <main>
+        {isAccountDeletionPage ? <AccountDeletionPage /> : <>
         {activeTab === 'inicio' && <HomePage onSelectTab={handleSelectTab} />}
         {activeTab === 'app' && <AppPage />}
         {activeTab === 'planos' && <PlansPage />}
         {activeTab === 'duvidas' && <FAQPage />}
+        </>}
       </main>
       <Footer onSelectTab={handleSelectTab} />
     </div>
