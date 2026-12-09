@@ -5,10 +5,10 @@
   --color-paper: #f4efe6;
   --color-white: #ffffff;
   --color-ink: #111111;
-  --color-ocean: #0c4a6e;
-  --color-sea: #8ec4de;
+  --color-ocean: #142b4a;
+  --color-sea: #a9bbd0;
   --color-muted: #4d4d4d;
-  --color-accent: #0c4a6e;
+  --color-accent: #142b4a;
   --color-line: #e6e0d6;
   --font-sans: "Outfit", system-ui, sans-serif;
   --font-serif: "Fraunces", Georgia, serif;
@@ -22,9 +22,9 @@
   --text-secondary: #4d4d4d;
   --text-muted: #6d6a63;
   --border-subtle: #e6e0d6;
-  --blue-primary: #0c4a6e;
-  --blue-light: #8ec4de;
-  --blue-soft: #eaf4f8;
+  --blue-primary: #142b4a;
+  --blue-light: #a9bbd0;
+  --blue-soft: #edf1f6;
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 20px;
@@ -63,6 +63,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue-primary); 
 }
 
 .topbar-inner {
+  position: relative;
+  flex-wrap: nowrap;
+}
+
+.topbar-inner {
   min-height: 86px;
   display: flex;
   align-items: center;
@@ -77,16 +82,17 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue-primary); 
 }
 
 .brand-mark {
-  width: 63px;
-  height: 63px;
-  border-radius: 15px;
+  width: 78px;
+  height: 62px;
+  border-radius: 13px;
   background: var(--blue-primary);
   color: #fff;
   display: grid;
   place-items: center;
-  font-family: Georgia, serif;
-  font-size: 1rem;
+  font-family: var(--font-sans);
+  font-size: .78rem;
   font-weight: 700;
+  letter-spacing: -.02em;
   flex: 0 0 auto;
 }
 
@@ -99,8 +105,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue-primary); 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 12px;
+  flex-wrap: nowrap;
+  gap: 10px;
   margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.nav-link {
+  white-space: nowrap;
 }
 
 .nav-link {
@@ -377,17 +389,16 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue-primary); 
 .app-page-heading { margin: 84px 0 28px; }
 .app-page-heading h2 { margin: 0; font-size: 3rem; }
 
-@media (max-width: 760px) {
+@media (max-width: 980px) {
   .container { padding: 0 23px; }
   .topbar-inner { min-height: 86px; }
-  .brand-mark { width: 63px; height: 63px; }
-  .brand-text { font-size: 1.65rem; }
+  .brand-mark { width: 78px; height: 62px; }
   .menu-toggle { display: grid; place-items: center; }
   .nav-play { display: none; }
   .nav-links {
     display: none;
     position: absolute;
-    top: 86px;
+    top: 100%;
     left: 0;
     right: 0;
     padding: 12px 23px 20px;
