@@ -283,11 +283,6 @@ function HomePage({ onSelectTab }) {
         </div>
       </SimpleSection>
 
-      <section className="section section-cream">
-        <div className="container">
-          <div className="hero-actions"><button className="btn btn-primary" type="button" onClick={() => onSelectTab('planos')} >Ver planos</button></div>
-        </div>
-      </section>
     </>
   );
 }
