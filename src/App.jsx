@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  ABOUT_SECTIONS,
   APP_FEATURES,
   FAQS,
   NAV_ITEMS,
@@ -76,34 +75,6 @@ function FAQPage() {
               )}
             </div>
           ))}
-        </div>
-      </section>
-    </>
-  );
-}
-
-function AboutPage() {
-  return (
-    <>
-      <PageIntro
-        eyebrow="Sobre"
-        title="Organize suas finanças em um só aplicativo."
-        text="Registre receitas e despesas, acompanhe cartões e contas e organize metas e patrimônio. O Copiloto foi pensado para o controle pessoal e familiar no Android."
-      />
-      <section className="section section-cream">
-        <div className="container about-copy">
-          <p>O Copiloto reúne em um só lugar os registros que ajudam você a entender como o dinheiro entra, sai e é distribuído ao longo do mês.</p>
-          <p>Você mantém os lançamentos sob seu controle: o aplicativo não precisa acessar sua conta bancária para organizar suas informações.</p>
-          {ABOUT_SECTIONS.length > 0 && (
-            <div className="about-source-details">
-              {ABOUT_SECTIONS[0].items.slice(0, 2).map((item) => (
-                <article key={item.title}>
-                  <h2>{item.title}</h2>
-                  <p>{item.description}</p>
-                </article>
-              ))}
-            </div>
-          )}
         </div>
       </section>
     </>
@@ -228,7 +199,6 @@ export default function App() {
         {activeTab === 'inicio' && <HomePage onSelectTab={handleSelectTab} />}
         {activeTab === 'app' && <AppPage />}
         {activeTab === 'planos' && <PlansPage />}
-        {activeTab === 'sobre' && <AboutPage />}
         {activeTab === 'duvidas' && <FAQPage />}
       </main>
       <Footer onSelectTab={handleSelectTab} />
