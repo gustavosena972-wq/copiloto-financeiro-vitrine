@@ -6,7 +6,6 @@ import {
   NAV_ITEMS,
   PLANS,
   PLAY_STORE_URL,
-  RESOURCE_GROUPS,
   SECURITY_PILLARS,
 } from './data/content';
 import { Navbar } from './components/Navbar';
@@ -141,55 +140,6 @@ function AboutPage() {
   );
 }
 
-function ResourcesPage() {
-  const cards = [
-    { title: 'Receitas e despesas', description: 'Registre o dinheiro que entrou e os gastos do período para acompanhar a movimentação do mês.' },
-    { title: 'Cartões e contas', description: 'Reúna os cartões e as contas cadastrados e consulte os compromissos ligados a cada um.' },
-    { title: 'Metas', description: 'Cadastre objetivos financeiros e acompanhe os valores que você reservou para cada um.' },
-    { title: 'Resultado do mês', description: 'Compare receitas e despesas registradas para entender o saldo do período.' },
-  ];
-
-  return (
-    <>
-      <PageIntro
-        eyebrow="Recursos"
-        title="Entenda melhor como seu dinheiro é utilizado."
-        text="Registre receitas e despesas, organize cartões e contas e acompanhe metas e patrimônio em um só lugar."
-      />
-      <section className="section section-cream">
-        <div className="container">
-          <div className="feature-grid">
-            {cards.map((card, index) => (
-              <article className={`feature-card ${index === 0 ? 'is-featured' : ''}`} key={card.title}>
-                <h2>{card.title}</h2>
-                <p>{card.description}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="app-example">
-            <div className="app-example-label">EXEMPLO DE TELA</div>
-            <h2>O mês</h2>
-            <div className="app-example-row"><span>Salário</span><b>Entrada</b></div>
-            <div className="app-example-row"><span>Mercado</span><b>Saída</b></div>
-            <div className="app-example-row"><span>Aluguel</span><b>Saída</b></div>
-            <div className="app-example-row"><span>Transporte</span><b>Saída</b></div>
-          </div>
-
-          <div className="resource-details">
-            {RESOURCE_GROUPS.map((group) => (
-              <article key={group.title}>
-                <h2>{group.title}</h2>
-                <p>{group.description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
-
 function AppPage() {
   return (
     <>
@@ -259,7 +209,6 @@ function HomePage({ onSelectTab }) {
             <p className="hero-lead">Registre receitas e despesas, organize cartões e contas e acompanhe metas e patrimônio em um só lugar, sem conectar sua conta bancária.</p>
             <div className="hero-actions">
               <a className="btn btn-primary" href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" >Baixar na Google Play</a>
-              <button className="btn btn-secondary" type="button" onClick={() => onSelectTab('recursos')} >Ver recursos</button>
             </div>
           </div>
         </div>
@@ -307,7 +256,6 @@ export default function App() {
       <Navbar activeTab={activeTab} onSelectTab={handleSelectTab} />
       <main>
         {activeTab === 'inicio' && <HomePage onSelectTab={handleSelectTab} />}
-        {activeTab === 'recursos' && <ResourcesPage />}
         {activeTab === 'app' && <AppPage />}
         {activeTab === 'planos' && <PlansPage />}
         {activeTab === 'seguranca' && <SecurityPage />}
